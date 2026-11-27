@@ -44,17 +44,18 @@ h1{margin:0;text-align:center;font-family:"Cormorant Garamond",serif;font-style:
 .row{display:flex;gap:16px;align-items:baseline}
 .row dt{flex:0 0 52px;color:var(--soft);font-size:14px}
 .row dd{margin:0;font-size:19px;font-weight:700}
+.row dd.one{white-space:nowrap;font-size:clamp(16px,5vw,19px)}
 .row dd small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
 .dday{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);text-align:center;color:var(--soft);font-size:15px}
 .dday strong{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:40px;line-height:1.1;color:var(--gold)}
 h2{margin:0 0 14px;font-size:21px;font-weight:700;text-align:center}
 h2 .en{display:block;font-size:17px;font-weight:500;letter-spacing:.06em}
 .sched{list-style:none;margin:0;padding:0}
-.sched li{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid rgba(232,186,110,.12)}
+.sched li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(232,186,110,.12)}
 .sched li:last-child{border-bottom:0}
 .sched time{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.2;color:var(--gold);white-space:nowrap}
 .sched b{display:block;font-size:17px}
-.sched span{color:var(--soft);font-size:15px}
+.sched span{display:block;color:var(--soft);font-size:15px;line-height:1.6}
 .note{margin:10px 0 0;text-align:center;font-size:13px;color:#9e8a6c}
 .twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .twin .card{padding:18px 16px;text-align:center}
@@ -152,8 +153,8 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.env,.env .paper,.env .flap,#intro,.ibox{transition:none;animation:none}}
 footer{text-align:center;padding:24px 24px 0;color:#9e8a6c;font-size:14px}
 footer .logos{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 10px}
-footer .logos img{display:block;width:112px;height:auto}
-footer .logos img.ww{width:104px}
+footer .logos img{display:block;width:84px;height:auto}
+footer .logos img.ww{width:78px}
 .fade{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
 .fade.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -199,7 +200,7 @@ footer .logos img.ww{width:104px}
   <section class="band fade">
     <div class="card ribbon">
       <dl class="when">
-        <div class="row"><dt>일시</dt><dd>2026년 12월 22일 화요일<small>오후 7시 (예시 시간)</small></dd></div>
+        <div class="row"><dt>일시</dt><dd class="one">12월 22일 화요일 오후 6시</dd></div>
         <div class="row"><dt>장소</dt><dd>NCMN 비전센터</dd></div>
         <div class="row"><dt>대상</dt><dd>NCMN 예배팀 간사</dd></div>
       </dl>
@@ -211,13 +212,13 @@ footer .logos img.ww{width:104px}
   <section class="band fade">
     <h2><span class="en">Program</span>이렇게 진행돼요</h2>
     <ol class="sched">
-      <li><time>19:00</time><div><b>감사 예배</b><span>한 해를 올려 드리는 찬양과 말씀</span></div></li>
-      <li><time>19:50</time><div><b>식사와 교제</b><span>함께 밥 먹으며 나누는 이야기</span></div></li>
-      <li><time>20:40</time><div><b>소그룹 나눔</b><span>미리 적어 온 은혜를 함께 나눠요</span></div></li>
-      <li><time>21:20</time><div><b>감사 카드 걸기</b><span>현수막 줄에 서로를 향한 카드를 걸어요</span></div></li>
-      <li><time>21:40</time><div><b>축복과 마무리</b><span>새해의 사명을 위해 함께 기도해요</span></div></li>
+      <li><time>18:00</time><div><b>식사</b></div></li>
+      <li><time>19:00</time><div><b>나눔</b></div></li>
+      <li><time>19:50</time><div><b>휴식 및 착석</b></div></li>
+      <li><time>20:00</time><div><b>영상 상영</b></div></li>
+      <li><time>~21:00</time><div><b>말씀과 성찬</b></div></li>
+      <li><time>21:00</time><div><b>예배</b></div></li>
     </ol>
-    <p class="note">시간과 순서는 예시예요. 확정되면 바꿔 넣을게요.</p>
   </section>
 
   <section class="band fade">
@@ -250,13 +251,13 @@ footer .logos img.ww{width:104px}
     <h2><span class="en">Small group</span>미리 생각해 와 주세요</h2>
     <ol class="q">
       <li>올해 하나님께서 주신 은혜 중 가장 큰 것 한 가지</li>
-      <li>나의 삶 전체 안에서 하나님과의 첫사랑을 기억나게 하는 것은?<small>물건, 장소, 또는 순간 등 무엇이든 좋아요</small></li>
+      <li>나의 삶 전체 안에서 하나님과의 첫 사랑을 대표할 수 있는 것은?<small>물건, 장소, 말씀, 어떤 순간 등 무엇이든 좋아요</small></li>
     </ol>
   </section>
 
   <section class="band fade">
     <div class="btns">
-      <a class="btn main" href="https://forms.gle/hGjLcwfaZ6io7YCb6" target="_blank" rel="noopener">소그룹 질문 미리 작성하기</a>
+      <a class="btn main" href="https://forms.gle/hGjLcwfaZ6io7YCb6" target="_blank" rel="noopener">소그룹 나눔 내용 작성하기</a>
     </div>
   </section>
 
@@ -285,7 +286,7 @@ footer .logos img.ww{width:104px}
 
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
-  const REVEAL=new Date('2026-12-22T18:00:00+09:00'); // 소그룹 안내 공개 시각 (시작 1시간 전)
+  const REVEAL=new Date('2026-12-22T17:00:00+09:00'); // 소그룹 안내 공개 시각 (시작 1시간 전)
   const R=[{"n": "김영훈", "r": "사령부 사령관", "g": 1}, {"n": "정혜랑", "r": "사령부 교육단장", "g": 2}, {"n": "김광원", "r": "사령부 중대장", "g": 3}, {"n": "성정우", "r": "1소대 소대장 · 5분대 분대장", "g": 4}, {"n": "이예림", "r": "1소대 행보관", "g": 5}, {"n": "이예성", "r": "1분대 분대장", "g": 6}, {"n": "박보경", "r": "1분대 부분대장", "g": 7}, {"n": "배준범", "r": "1분대 분대원", "g": 8}, {"n": "정민지", "r": "1분대 분대원", "g": 9}, {"n": "최광", "r": "1분대 분대원", "g": 10}, {"n": "하은찬", "r": "1분대 신입", "g": 11}, {"n": "김예은", "r": "2분대 분대장", "g": 1}, {"n": "김효빈", "r": "2분대 부분대장", "g": 2}, {"n": "김상윤", "r": "2분대 분대원", "g": 3}, {"n": "최유주", "r": "2분대 분대원", "g": 4}, {"n": "진주은", "r": "2분대 신입", "g": 5}, {"n": "이예빈", "r": "2분대 신입", "g": 6}, {"n": "이규희", "r": "3분대 분대장", "g": 7}, {"n": "박성은", "r": "3분대 부분대장", "g": 8}, {"n": "강유현", "r": "3분대 분대원", "g": 9}, {"n": "이예원", "r": "3분대 분대원", "g": 10}, {"n": "조규림", "r": "3분대 신입", "g": 11}, {"n": "황준모", "r": "4분대 분대장", "g": 1}, {"n": "윤유진", "r": "4분대 부분대장", "g": 2}, {"n": "강다연", "r": "4분대 분대원", "g": 3}, {"n": "김소연", "r": "4분대 분대원", "g": 4}, {"n": "신세희", "r": "4분대 분대원", "g": 5}, {"n": "이종록", "r": "4분대 분대원", "g": 6}, {"n": "전흥림", "r": "5분대 부분대장", "g": 7}, {"n": "박인향", "r": "5분대 분대원", "g": 8}, {"n": "박충성", "r": "5분대 분대원", "g": 9}, {"n": "홍선희", "r": "5분대 분대원", "g": 10}, {"n": "임혜민", "r": "5분대 신입", "g": 11}, {"n": "최민석", "r": "2소대 소대장", "g": 1}, {"n": "홍랑", "r": "2소대 행보관", "g": 2}, {"n": "이건희", "r": "6분대 분대장", "g": 3}, {"n": "윤강은", "r": "6분대 부분대장", "g": 4}, {"n": "김찬민", "r": "6분대 분대원", "g": 5}, {"n": "이아셀", "r": "6분대 분대원", "g": 6}, {"n": "이응준", "r": "6분대 분대원", "g": 7}, {"n": "박예신", "r": "6분대 분대원", "g": 8}, {"n": "정하준", "r": "7분대 분대장", "g": 9}, {"n": "이요셉", "r": "7분대 부분대장", "g": 10}, {"n": "김정빈", "r": "7분대 분대원", "g": 11}, {"n": "이예진", "r": "7분대 분대원", "g": 1}, {"n": "조수아", "r": "7분대 분대원", "g": 2}, {"n": "신수현", "r": "8분대 분대장", "g": 3}, {"n": "이수아", "r": "8분대 부분대장", "g": 4}, {"n": "김지원", "r": "8분대 분대원", "g": 5}, {"n": "김한혜", "r": "8분대 분대원", "g": 6}, {"n": "서현욱", "r": "8분대 분대원", "g": 7}, {"n": "문예종", "r": "8분대 분대원", "g": 8}, {"n": "장회준", "r": "9분대 분대장", "g": 9}, {"n": "이단비", "r": "9분대 분대원", "g": 10}, {"n": "강아영", "r": "9분대 분대원", "g": 11}, {"n": "양은총", "r": "9분대 분대원", "g": 1}, {"n": "정현주", "r": "9분대 분대원", "g": 2}, {"n": "정하은", "r": "9분대 신입", "g": 3}, {"n": "정찬국", "r": "9분대 신입", "g": 4}, {"n": "박예원", "r": "10분대 분대장", "g": 5}, {"n": "김은미", "r": "10분대 부분대장", "g": 6}, {"n": "박상미", "r": "10분대 분대원", "g": 7}, {"n": "이광석", "r": "10분대 분대원", "g": 8}, {"n": "이양우", "r": "10분대 분대원", "g": 9}, {"n": "이현아", "r": "11분대 분대장", "g": 10}, {"n": "류희선", "r": "11분대 분대원", "g": 11}, {"n": "최윤정", "r": "11분대 분대원", "g": 1}];
   const base=location.origin+location.pathname;
   const linkFor=n=>base+'?to='+encodeURIComponent(n);
