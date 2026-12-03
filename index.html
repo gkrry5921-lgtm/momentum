@@ -82,6 +82,8 @@ h2 .en{display:block;font-size:17px;font-weight:500;letter-spacing:.06em}
 .people b{display:block;font-size:17px}.people small{color:var(--soft);font-size:13px}
 .people .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .people button{min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--gold2);background:transparent;color:var(--gold);font:14px "Gowun Batang",serif;cursor:pointer}
+.people .sent{display:flex;align-items:center;gap:4px;min-height:40px;font-size:14px;color:var(--soft)}
+.people .sent input{width:18px;height:18px;accent-color:#d9a24f}
 .people button.go{background:rgba(236,201,133,.12)}
 
 /* 연말 장식 */
@@ -151,6 +153,21 @@ h2 .en{display:block;font-size:17px;font-weight:500;letter-spacing:.06em}
 .opened .ihint{opacity:0}
 body.locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.env,.env .paper,.env .flap,#intro,.ibox{transition:none;animation:none}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:92px;top:30px;bottom:30px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(232,186,110,.12),rgba(240,200,130,.55) 60%,#fff1cf);box-shadow:0 0 14px rgba(255,180,70,.35)}
+.tl li{display:grid;grid-template-columns:66px 54px minmax(0,1fr);align-items:center;gap:0;padding:12px 0}
+.tl time{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:22px;color:var(--gold);white-space:nowrap;opacity:calc(.6 + var(--i)*.08)}
+.tl .node{position:relative;justify-self:center;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--bg);
+  border:1px solid rgba(232,186,110,calc(.35 + var(--i)*.1));box-shadow:0 0 calc(4px + var(--i)*4px) rgba(255,180,70,calc(.08 + var(--i)*.07))}
+.tl .node svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tl .tt{padding-left:10px}
+.tl b{display:block;font-size:18px;font-weight:700;line-height:1.4;white-space:nowrap}
+.tl .tt em{display:block;font-style:normal;font-size:15px;color:var(--gold);line-height:1.45;margin-top:1px}
+.tl .tt small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:3px}
+.tl li:last-child .node{width:50px;height:50px;background:radial-gradient(circle,#fff3d6 0,#f0c676 45%,#b9813a 100%);border-color:#ffe3a6;box-shadow:0 0 26px rgba(255,190,90,.7),0 0 60px rgba(255,160,50,.35)}
+.tl li:last-child .node svg{stroke:#3a2408;stroke-width:2}
+.tl li:last-child b{color:var(--gold);font-size:20px}
 footer{text-align:center;padding:24px 24px 0;color:#9e8a6c;font-size:14px}
 footer .logos{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 10px}
 footer .logos img{display:block;width:84px;height:auto}
@@ -211,13 +228,13 @@ footer .logos img.ww{width:78px}
   <div class="orn" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0 9.3 6.7 16 8 9.3 9.3 8 16 6.7 9.3 0 8 6.7 6.7Z" fill="currentColor"/></svg></div>
   <section class="band fade">
     <h2><span class="en">Program</span>이렇게 진행돼요</h2>
-    <ol class="sched">
-      <li><time>18:00</time><div><b>식사</b></div></li>
-      <li><time>19:00</time><div><b>나눔</b></div></li>
-      <li><time>19:50</time><div><b>휴식 및 착석</b></div></li>
-      <li><time>20:00</time><div><b>영상 상영</b></div></li>
-      <li><time>~21:00</time><div><b>말씀과 성찬</b></div></li>
-      <li><time>21:00</time><div><b>예배</b></div></li>
+    <ol class="tl">
+      <li style="--i:0"><time>18:00</time><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-2 6 0 8v10"/></svg></span><div class="tt"><b>저녁식사</b></div></li>
+      <li style="--i:1"><time>19:00</time><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M18 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg></span><div class="tt"><b>에벤에셀</b><small>나눔</small></div></li>
+      <li style="--i:2"><time>19:50</time><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg></span><div class="tt"><b>휴식 및 착석</b></div></li>
+      <li style="--i:3"><time>20:00</time><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg></span><div class="tt"><b>2026 사역 보고 영상</b></div></li>
+      <li style="--i:4"><time>~21:00</time><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12c0 6-2.5 9-6 9S6 9 6 3Z"/><path d="M12 12v6M8 21h8"/></svg></span><div class="tt"><b>말씀과 성찬</b></div></li>
+      <li style="--i:5"><time>21:00</time><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M5 9h14"/></svg></span><div class="tt"><b>카이로스</b><small>예배</small></div></li>
     </ol>
   </section>
 
@@ -264,6 +281,7 @@ footer .logos img.ww{width:78px}
   <section class="band" id="list" hidden>
     <h2><span class="en">Invitation list</span>간사님별 초대 링크</h2>
     <p class="note" style="margin:0 0 14px">링크는 이 초대장이 올라가 있는 주소를 기준으로 만들어져요. 미리보기를 누르면 맨 위에 그 이름이 나와요.</p>
+    <p id="sentCount" class="note" style="margin:0 0 10px;font-size:15px;color:var(--gold)"></p>
     <input id="q" type="search" placeholder="이름이나 분대로 찾기" aria-label="이름이나 분대로 찾기">
     <ul class="people" id="people"></ul>
     <div class="toast" id="toast2" role="status"></div>
@@ -290,7 +308,7 @@ footer .logos img.ww{width:78px}
   const R=[{"n": "김영훈", "r": "사령부 사령관", "g": 1}, {"n": "정혜랑", "r": "사령부 교육단장", "g": 2}, {"n": "김광원", "r": "사령부 중대장", "g": 3}, {"n": "성정우", "r": "1소대 소대장 · 5분대 분대장", "g": 4}, {"n": "이예림", "r": "1소대 행보관", "g": 5}, {"n": "이예성", "r": "1분대 분대장", "g": 6}, {"n": "박보경", "r": "1분대 부분대장", "g": 7}, {"n": "배준범", "r": "1분대 분대원", "g": 8}, {"n": "정민지", "r": "1분대 분대원", "g": 9}, {"n": "최광", "r": "1분대 분대원", "g": 10}, {"n": "하은찬", "r": "1분대 신입", "g": 11}, {"n": "김예은", "r": "2분대 분대장", "g": 1}, {"n": "김효빈", "r": "2분대 부분대장", "g": 2}, {"n": "김상윤", "r": "2분대 분대원", "g": 3}, {"n": "최유주", "r": "2분대 분대원", "g": 4}, {"n": "진주은", "r": "2분대 신입", "g": 5}, {"n": "이예빈", "r": "2분대 신입", "g": 6}, {"n": "이규희", "r": "3분대 분대장", "g": 7}, {"n": "박성은", "r": "3분대 부분대장", "g": 8}, {"n": "강유현", "r": "3분대 분대원", "g": 9}, {"n": "이예원", "r": "3분대 분대원", "g": 10}, {"n": "조규림", "r": "3분대 신입", "g": 11}, {"n": "황준모", "r": "4분대 분대장", "g": 1}, {"n": "윤유진", "r": "4분대 부분대장", "g": 2}, {"n": "강다연", "r": "4분대 분대원", "g": 3}, {"n": "김소연", "r": "4분대 분대원", "g": 4}, {"n": "신세희", "r": "4분대 분대원", "g": 5}, {"n": "이종록", "r": "4분대 분대원", "g": 6}, {"n": "전흥림", "r": "5분대 부분대장", "g": 7}, {"n": "박인향", "r": "5분대 분대원", "g": 8}, {"n": "박충성", "r": "5분대 분대원", "g": 9}, {"n": "홍선희", "r": "5분대 분대원", "g": 10}, {"n": "임혜민", "r": "5분대 신입", "g": 11}, {"n": "최민석", "r": "2소대 소대장", "g": 1}, {"n": "홍랑", "r": "2소대 행보관", "g": 2}, {"n": "이건희", "r": "6분대 분대장", "g": 3}, {"n": "윤강은", "r": "6분대 부분대장", "g": 4}, {"n": "김찬민", "r": "6분대 분대원", "g": 5}, {"n": "이아셀", "r": "6분대 분대원", "g": 6}, {"n": "이응준", "r": "6분대 분대원", "g": 7}, {"n": "박예신", "r": "6분대 분대원", "g": 8}, {"n": "정하준", "r": "7분대 분대장", "g": 9}, {"n": "이요셉", "r": "7분대 부분대장", "g": 10}, {"n": "김정빈", "r": "7분대 분대원", "g": 11}, {"n": "이예진", "r": "7분대 분대원", "g": 1}, {"n": "조수아", "r": "7분대 분대원", "g": 2}, {"n": "신수현", "r": "8분대 분대장", "g": 3}, {"n": "이수아", "r": "8분대 부분대장", "g": 4}, {"n": "김지원", "r": "8분대 분대원", "g": 5}, {"n": "김한혜", "r": "8분대 분대원", "g": 6}, {"n": "서현욱", "r": "8분대 분대원", "g": 7}, {"n": "문예종", "r": "8분대 분대원", "g": 8}, {"n": "장회준", "r": "9분대 분대장", "g": 9}, {"n": "이단비", "r": "9분대 분대원", "g": 10}, {"n": "강아영", "r": "9분대 분대원", "g": 11}, {"n": "양은총", "r": "9분대 분대원", "g": 1}, {"n": "정현주", "r": "9분대 분대원", "g": 2}, {"n": "정하은", "r": "9분대 신입", "g": 3}, {"n": "정찬국", "r": "9분대 신입", "g": 4}, {"n": "박예원", "r": "10분대 분대장", "g": 5}, {"n": "김은미", "r": "10분대 부분대장", "g": 6}, {"n": "박상미", "r": "10분대 분대원", "g": 7}, {"n": "이광석", "r": "10분대 분대원", "g": 8}, {"n": "이양우", "r": "10분대 분대원", "g": 9}, {"n": "이현아", "r": "11분대 분대장", "g": 10}, {"n": "류희선", "r": "11분대 분대원", "g": 11}, {"n": "최윤정", "r": "11분대 분대원", "g": 1}];
   const base=location.origin+location.pathname;
   const linkFor=n=>base+'?to='+encodeURIComponent(n);
-  const msgFor=n=>n+' 간사님, 2026 NCMN 예배팀 송년회 MOMENTUM에 초대합니다.\n12월 22일(화) NCMN 비전센터에서 만나요.\n초대장: '+linkFor(n);
+  const msgFor=n=>n+' 간사님, 2026 NCMN 예배팀 송년회 MOMENTUM에 초대합니다.\n12월 22일(화) 오후 6시, NCMN 비전센터에서 만나요.\n초대장: '+linkFor(n);
   const showGroup=(p,n)=>{
     const gs=document.getElementById('grp'),w=document.getElementById('gWait'),o=document.getElementById('gOpen'),note=document.getElementById('gNote');
     const open=Date.now()>=REVEAL.getTime();
@@ -314,19 +332,26 @@ footer .logos img.ww{width:78px}
   setTo(qn?qn.replace(/\s/g,''):(framed?R[5].n:null));
 
   const listSec=document.getElementById('list'),ul=document.getElementById('people'),t2=document.getElementById('toast2');
+  let sent={};try{sent=JSON.parse(localStorage.getItem('momentum_sent')||'{}')}catch(e){}
+  const saveSent=()=>{try{localStorage.setItem('momentum_sent',JSON.stringify(sent))}catch(e){}};
+  const cnt=()=>{const c=document.getElementById('sentCount');if(c)c.textContent='보낸 사람 '+Object.keys(sent).filter(k=>sent[k]).length+' / '+R.length+'명'};
   const render=f=>{
     const k=(f||'').trim();
     ul.innerHTML=R.filter(p=>!k||p.n.includes(k)||p.r.includes(k)).map(p=>
       '<li><div><b>'+esc(p.n)+'</b><small>'+esc(p.r)+' · '+p.g+'조</small></div><div class="acts">'+
       '<button class="go" data-a="see" data-n="'+esc(p.n)+'">미리보기</button>'+
       '<button data-a="link" data-n="'+esc(p.n)+'">링크</button>'+
-      '<button data-a="msg" data-n="'+esc(p.n)+'">메시지</button></div></li>').join('');
+      '<button data-a="msg" data-n="'+esc(p.n)+'">메시지</button>'+
+      '<label class="sent"><input type="checkbox" data-n="'+esc(p.n)+'"'+(sent[p.n]?' checked':'')+'> 보냄</label></div></li>').join('');
+    cnt();
   };
   const showList=()=>{const on=location.hash==='#list';listSec.hidden=!on;document.body.classList.toggle('listmode',on);if(on){if(!ul.children.length)render('');window.scrollTo(0,0)}};
   window.addEventListener('hashchange',showList);showList();
   document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+  ul.addEventListener('change',e=>{const cb=e.target.closest('input[type=checkbox]');if(!cb)return;sent[cb.dataset.n]=cb.checked;saveSent();cnt()});
   ul.addEventListener('click',async e=>{
     const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;
+    if(b.dataset.a==='msg'){sent[n]=true;saveSent();const cb=b.parentNode.querySelector('input');if(cb)cb.checked=true;cnt()}
     if(b.dataset.a==='see'){setTo(n);window.scrollTo({top:0,behavior:'smooth'});return}
     const text=b.dataset.a==='link'?linkFor(n):msgFor(n);
     try{await navigator.clipboard.writeText(text);t2.textContent=n+' 간사님 '+(b.dataset.a==='link'?'링크':'메시지')+'를 복사했어요.'}
